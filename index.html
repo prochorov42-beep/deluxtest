@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXE RIDE — Electric Bike Rental</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap');
+
+:root{
+    --bg:#f5f1ea;
+    --dark:#151412;
+    --dark2:#1e1b17;
+    --gold:#c9a35b;
+    --gold2:#e2c17c;
+    --white:#fff;
+    --muted:#777168;
+    --line:rgba(0,0,0,.09);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--dark);
+    font-family:"DM Sans",Arial,sans-serif;
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+    width:min(1180px,calc(100% - 40px));
+    margin:auto;
+}
+
+/* ================= PRELOADER ================= */
+
+.preloader{
+    position:fixed;
+    inset:0;
+    background:#12110f;
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:opacity .8s,visibility .8s;
+}
+
+.preloader.hide{
+    opacity:0;
+    visibility:hidden;
+}
+
+.loader-logo{
+    color:#fff;
+    font-family:"Playfair Display",serif;
+    font-size:32px;
+    letter-spacing:9px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    50%{opacity:.4}
+}
+
+/* ================= HEADER ================= */
+
+header{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:50;
+    color:#fff;
+}
+
+.nav{
+    height:86px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-family:"Playfair Display",serif;
+    letter-spacing:7px;
+    font-size:21px;
+}
+
+.nav-links{
+    display:flex;
+    gap:34px;
+    font-size:13px;
+    color:rgba(255,255,255,.88);
+}
+
+.nav-links a{
+    transition:.25s;
+}
+
+.nav-links a:hover{
+    color:var(--gold2);
+}
+
+.lang-button{
+    border:1px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.07);
+    backdrop-filter:blur(15px);
+    color:#fff;
+    padding:10px 15px;
+    border-radius:100px;
+    cursor:pointer;
+    font-size:11px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:850px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    color:#fff;
+}
+
+.hero-bg{
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,7,6,.9) 0%,
+            rgba(8,7,6,.58) 40%,
+            rgba(8,7,6,.2) 100%
+        ),
+        url("banner.jpeg") center/cover no-repeat;
+    transform:scale(1.03);
+    animation:heroZoom 12s ease-out forwards;
+}
+
+@keyframes heroZoom{
+    from{transform:scale(1.08)}
+    to{transform:scale(1.03)}
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:180px;
+    background:linear-gradient(transparent,var(--bg));
+    z-index:1;
+}
+
+.hero-content{
+    position:relative;
+    z-index:3;
+    max-width:720px;
+    padding-top:80px;
+}
+
+.hero-small{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:var(--gold2);
+    font-size:11px;
+    letter-spacing:4px;
+    font-weight:700;
+    margin-bottom:25px;
+}
+
+.hero-small::before{
+    content:"";
+    width:38px;
+    height:1px;
+    background:var(--gold2);
+}
+
+.hero h1{
+    font-family:"Playfair Display",serif;
+    font-weight:400;
+    font-size:clamp(58px,8vw,105px);
+    line-height:.9;
+    letter-spacing:-3px;
+    margin-bottom:32px;
+}
+
+.hero h1 span{
+    color:var(--gold2);
+}
+
+.hero-description{
+    max-width:570px;
+    color:rgba(255,255,255,.78);
+    font-size:17px;
+    line-height:1.8;
+    margin-bottom:38px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    min-height:54px;
+    padding:0 25px;
+    border-radius:100px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:13px;
+    transition:.3s;
+}
+
+.btn-gold{
+    background:var(--gold);
+    color:#17130e;
+    box-shadow:0 15px 40px rgba(201,163,91,.25);
+}
+
+.btn-gold:hover{
+    background:var(--gold2);
+    transform:translateY(-3px);
+    box-shadow:0 20px 45px rgba(201,163,91,.35);
+}
+
+.btn-outline{
+    border:1px solid rgba(255,255,255,.35);
+    color:#fff;
+    background:rgba(255,255,255,.06);
+    backdrop-filter:blur(12px);
+}
+
+.btn-outline:hover{
+    background:#fff;
+    color:#17130e;
+}
+
+.hero-bottom{
+    position:absolute;
+    bottom:65px;
+    right:0;
+    z-index:4;
+    color:rgba(255,255,255,.7);
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+/* ================= INTRO ================= */
+
+.intro{
+    padding:120px 0 80px;
+}
+
+.intro-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:90px;
+    align-items:end;
+}
+
+.label{
+    color:#ae8440;
+    letter-spacing:4px;
+    font-size:10px;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.title{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(42px,5vw,66px);
+    line-height:1.02;
+    font-weight:400;
+    letter-spacing:-1px;
+}
+
+.intro-text{
+    color:var(--muted);
+    line-height:1.9;
+    font-size:15px;
+}
+
+/* ================= FEATURES ================= */
+
+.features{
+    padding:20px 0 120px;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.feature{
+    position:relative;
+    overflow:hidden;
+    background:#fff;
+    padding:34px;
+    min-height:220px;
+    border:1px solid var(--line);
+    border-radius:25px;
+    transition:.35s;
+}
+
+.feature:hover{
+    transform:translateY(-7px);
+    box-shadow:0 25px 60px rgba(30,20,10,.08);
+}
+
+.feature-number{
+    color:#b99554;
+    font-size:11px;
+    letter-spacing:2px;
+    margin-bottom:42px;
+}
+
+.feature h3{
+    font-size:19px;
+    margin-bottom:12px;
+}
+
+.feature p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
+
+/* ================= BIKE ================= */
+
+.bike-section{
+    padding:100px 0;
+    background:#eae3d8;
+}
+
+.bike-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:30px;
+    margin-bottom:45px;
+}
+
+.bike-heading p{
+    max-width:400px;
+    color:var(--muted);
+    line-height:1.7;
+    font-size:14px;
+}
+
+.bike-layout{
+    display:grid;
+    grid-template-columns:1.45fr .55fr;
+    gap:20px;
+}
+
+.bike-image{
+    min-height:650px;
+    border-radius:30px;
+    overflow:hidden;
+    position:relative;
+    background:#dcd3c5;
+}
+
+.bike-image img{
+    width:100%;
+    height:100%;
+    min-height:650px;
+    display:block;
+    object-fit:cover;
+    object-position:center;
+    transition:transform 1s;
+}
+
+.bike-image:hover img{
+    transform:scale(1.025);
+}
+
+.bike-image::after{
+    content:"LUXE RIDE";
+    position:absolute;
+    left:30px;
+    bottom:25px;
+    color:#fff;
+    font-family:"Playfair Display",serif;
+    font-size:20px;
+    letter-spacing:5px;
+    text-shadow:0 3px 20px #000;
+}
+
+.bike-info{
+    background:#191714;
+    border-radius:30px;
+    color:#fff;
+    padding:38px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.bike-info-top small{
+    color:var(--gold2);
+    letter-spacing:3px;
+    font-size:9px;
+}
+
+.bike-info h3{
+    font-family:"Playfair Display",serif;
+    font-size:38px;
+    font-weight:400;
+    margin:18px 0;
+}
+
+.spec{
+    border-top:1px solid rgba(255,255,255,.12);
+    padding:17px 0;
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.spec span:first-child{
+    color:#9b958c;
+    font-size:12px;
+}
+
+.spec span:last-child{
+    font-size:13px;
+    font-weight:600;
+}
+
+.photo-tools{
+    margin-top:12px;
+}
+
+.photo-upload{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 16px;
+    border-radius:100px;
+    background:#fff;
+    border:1px solid #ddd4c6;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.photo-upload input{
+    display:none;
+}
+
+/* ================= PRICES ================= */
+
+.pricing{
+    padding:120px 0;
+}
+
+.pricing-head{
+    max-width:650px;
+    margin-bottom:50px;
+}
+
+.pricing-head p{
+    color:var(--muted);
+    margin-top:18px;
+    line-height:1.8;
+}
+
+.price-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+    max-width:920px;
+}
+
+.price-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:30px;
+    padding:38px;
+    position:relative;
+    overflow:hidden;
+    transition:.35s;
+}
+
+.price-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 25px 60px rgba(30,20,10,.08);
+}
+
+.price-card.premium{
+    background:#1b1916;
+    color:#fff;
+    border:1px solid #4c402e;
+}
+
+.popular{
+    position:absolute;
+    top:22px;
+    right:22px;
+    background:var(--gold);
+    color:#17130e;
+    padding:7px 11px;
+    border-radius:100px;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.price-card h3{
+    font-size:20px;
+}
+
+.price{
+    font-family:"Playfair Display",serif;
+    font-size:59px;
+    margin:20px 0 4px;
+}
+
+.price small{
+    font-family:"DM Sans",sans-serif;
+    color:#888;
+    font-size:12px;
+}
+
+.premium .price small{
+    color:#999;
+}
+
+.price-list{
+    list-style:none;
+    margin:25px 0 30px;
+}
+
+.price-list li{
+    padding:9px 0;
+    color:#666;
+    font-size:13px;
+}
+
+.premium .price-list li{
+    color:#b7b1a8;
+}
+
+.price-list li::before{
+    content:"✓";
+    color:var(--gold);
+    margin-right:10px;
+    font-weight:bold;
+}
+
+/* ================= FAQ ================= */
+
+.faq-section{
+    padding:20px 0 120px;
+}
+
+.faq-wrap{
+    max-width:850px;
+}
+
+.faq-item{
+    border-bottom:1px solid var(--line);
+}
+
+.faq-item button{
+    width:100%;
+    border:0;
+    background:none;
+    text-align:left;
+    padding:24px 0;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+}
+
+.faq-answer{
+    max-height:0;
+    overflow:hidden;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.7;
+    transition:max-height .35s,padding .35s;
+}
+
+.faq-item.active .faq-answer{
+    max-height:150px;
+    padding-bottom:24px;
+}
+
+.faq-icon{
+    font-size:22px;
+    font-weight:300;
+    transition:.3s;
+}
+
+.faq-item.active .faq-icon{
+    transform:rotate(45deg);
+}
+
+/* ================= CTA ================= */
+
+.cta{
+    padding:0 0 100px;
+}
+
+.cta-box{
+    min-height:400px;
+    border-radius:35px;
+    background:
+        linear-gradient(90deg,rgba(12,11,9,.94),rgba(12,11,9,.55)),
+        url("banner.jpeg") center/cover;
+    display:flex;
+    align-items:center;
+    padding:60px;
+    color:#fff;
+}
+
+.cta-content{
+    max-width:600px;
+}
+
+.cta h2{
+    font-family:"Playfair Display",serif;
+    font-weight:400;
+    font-size:clamp(42px,5vw,65px);
+    line-height:1;
+    margin-bottom:20px;
+}
+
+.cta p{
+    color:#c7c0b6;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#151310;
+    color:#777168;
+    padding:35px 0;
+    font-size:11px;
+}
+
+.footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.footer-logo{
+    color:#fff;
+    font-family:"Playfair Display",serif;
+    letter-spacing:5px;
+}
+
+/* ================= LANGUAGE ================= */
+
+.language-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(8,7,6,.82);
+    backdrop-filter:blur(14px);
+    z-index:999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.language-overlay.hidden{
+    display:none;
+}
+
+.language-box{
+    width:min(430px,100%);
+    background:#f8f4ed;
+    border-radius:30px;
+    padding:42px;
+    text-align:center;
+    box-shadow:0 40px 100px rgba(0,0,0,.35);
+}
+
+.language-logo{
+    font-family:"Playfair Display",serif;
+    letter-spacing:6px;
+    font-size:25px;
+    margin-bottom:8px;
+}
+
+.language-box p{
+    color:#777;
+    font-size:13px;
+    margin-bottom:25px;
+}
+
+.language-buttons{
+    display:grid;
+    gap:10px;
+}
+
+.language-buttons button{
+    border:1px solid #ddd3c4;
+    background:#fff;
+    padding:16px;
+    border-radius:16px;
+    font-size:14px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.language-buttons button:hover{
+    border-color:var(--gold);
+    transform:translateY(-2px);
+}
+
+/* ================= ANIMATION ================= */
+
+.reveal{
+    opacity:0;
+    transform:translateY(35px);
+    transition:opacity .8s,transform .8s;
+}
+
+.reveal.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:850px){
+
+    .container{
+        width:calc(100% - 28px);
+    }
+
+    .nav{
+        height:72px;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero{
+        min-height:750px;
+    }
+
+    .hero-content{
+        padding-top:70px;
+    }
+
+    .hero h1{
+        font-size:58px;
+        letter-spacing:-2px;
+    }
+
+    .hero-description{
+        font-size:15px;
+    }
+
+    .hero-bottom{
+        display:none;
+    }
+
+    .intro{
+        padding:80px 0 50px;
+    }
+
+    .intro-grid{
+        grid-template-columns:1fr;
+        gap:25px;
+    }
+
+    .feature-grid{
+        grid-template-columns:1fr;
+    }
+
+    .features{
+        padding-bottom:80px;
+    }
+
+    .bike-section{
+        padding:80px 0;
+    }
+
+    .bike-heading{
+        display:block;
+    }
+
+    .bike-heading p{
+        margin-top:20px;
+    }
+
+    .bike-layout{
+        grid-template-columns:1fr;
+    }
+
+    .bike-image,
+    .bike-image img{
+        min-height:400px;
+    }
+
+    .bike-info{
+        min-height:430px;
+    }
+
+    .price-grid{
+        grid-template-columns:1fr;
+    }
+
+    .pricing{
+        padding:80px 0;
+    }
+
+    .cta{
+        padding-bottom:70px;
+    }
+
+    .cta-box{
+        padding:40px 25px;
+        min-height:420px;
+        border-radius:25px;
+    }
+
+    .footer-inner{
+        flex-direction:column;
+        gap:12px;
+    }
+}
+
+@media(max-width:480px){
+
+    .logo{
+        font-size:16px;
+        letter-spacing:5px;
+    }
+
+    .lang-button{
+        padding:8px 11px;
+        font-size:10px;
+    }
+
+    .hero{
+        min-height:720px;
+    }
+
+    .hero h1{
+        font-size:49px;
+    }
+
+    .hero-small{
+        font-size:9px;
+        letter-spacing:3px;
+    }
+
+    .hero-description{
+        font-size:14px;
+    }
+
+    .hero-buttons{
+        display:grid;
+        grid-template-columns:1fr;
+    }
+
+    .btn{
+        width:100%;
+    }
+
+    .title{
+        font-size:43px;
+    }
+
+    .bike-image,
+    .bike-image img{
+        min-height:310px;
+    }
+
+    .bike-info{
+        padding:28px;
+    }
+
+    .price-card{
+        padding:28px;
+    }
+
+    .price{
+        font-size:50px;
+    }
+
+    .language-box{
+        padding:30px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="preloader" id="preloader">
+    <div class="loader-logo">LUXE RIDE</div>
+</div>
+
+
+<!-- LANGUAGE -->
+
+<div class="language-overlay" id="languageOverlay">
+
+    <div class="language-box">
+
+        <div class="language-logo">
+            LUXE RIDE
+        </div>
+
+        <p>
+            Выберите язык / Wybierz język / Choose language
+        </p>
+
+        <div class="language-buttons">
+
+            <button onclick="setLanguage('ru')">
+                🇷🇺 Русский
+            </button>
+
+            <button onclick="setLanguage('pl')">
+                🇵🇱 Polski
+            </button>
+
+            <button onclick="setLanguage('en')">
+                🇬🇧 English
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="container nav">
+
+        <div class="logo">
+            LUXE RIDE
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#about" data-lang="about">
+                О сервисе
+            </a>
+
+            <a href="#bike" data-lang="bike">
+                Велосипед
+            </a>
+
+            <a href="#prices" data-lang="prices">
+                Цены
+            </a>
+
+            <a href="#faq">
+                FAQ
+            </a>
+
+        </div>
+
+        <button
+            class="lang-button"
+            onclick="openLanguage()"
+        >
+            RU / PL / EN
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-bg"></div>
+
+    <div class="container hero-content">
+
+        <div class="hero-small">
+            WROCŁAW · ELECTRIC BIKE RENTAL
+        </div>
+
+        <h1 data-lang="heroTitle">
+            Двигайся<br>
+            <span>с комфортом.</span>
+        </h1>
+
+        <p
+            class="hero-description"
+            data-lang="heroText"
+        >
+            Премиальная аренда электровелосипеда
+            для работы, города и ежедневных поездок.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a
+                class="btn btn-gold"
+                href="https://t.me/inzigoni"
+                target="_blank"
+                data-lang="rent"
+            >
+                Арендовать в Telegram →
+            </a>
+
+            <a
+                class="btn btn-outline"
+                href="#bike"
+                data-lang="discover"
+            >
+                Смотреть велосипед
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="container hero-bottom">
+        PREMIUM ELECTRIC MOBILITY
+    </div>
+
+</section>
+
+
+<!-- INTRO -->
+
+<section
+    class="intro reveal"
+    id="about"
+>
+
+    <div class="container intro-grid">
+
+        <div>
+
+            <div class="label">
+                LUXE RIDE
+            </div>
+
+            <h2
+                class="title"
+                data-lang="introTitle"
+            >
+                Свобода движения.
+                Без лишнего.
+            </h2>
+
+        </div>
+
+        <div>
+
+            <p
+                class="intro-text"
+                data-lang="introText"
+            >
+                Электровелосипед, который подходит
+                для работы, доставки и повседневных
+                поездок по Вроцлаву. Выбирайте
+                нужную комплектацию и просто садитесь
+                за руль.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features reveal">
+
+    <div class="container">
+
+        <div class="feature-grid">
+
+            <div class="feature">
+
+                <div class="feature-number">
+                    01 — READY
+                </div>
+
+                <h3 data-lang="f1title">
+                    Готов к поездке
+                </h3>
+
+                <p data-lang="f1text">
+                    Велосипед обслужен и готов
+                    к ежедневной эксплуатации.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-number">
+                    02 — POWER
+                </div>
+
+                <h3 data-lang="f2title">
+                    Две батареи
+                </h3>
+
+                <p data-lang="f2text">
+                    Выбирайте одну или две батареи
+                    в зависимости от ваших задач.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-number">
+                    03 — SIMPLE
+                </div>
+
+                <h3 data-lang="f3title">
+                    Без лишнего
+                </h3>
+
+                <p data-lang="f3text">
+                    Напишите нам в Telegram,
+                    договоритесь о времени и заберите велосипед.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BIKE -->
+
+<section
+    class="bike-section reveal"
+    id="bike"
+>
+
+    <div class="container">
+
+        <div class="bike-heading">
+
+            <div>
+
+                <div class="label">
+                    THE BIKE
+                </div>
+
+                <h2
+                    class="title"
+                    data-lang="bikeTitle"
+                >
+                    Ваш транспорт<br>
+                    на каждый день.
+                </h2>
+
+            </div>
+
+            <p data-lang="bikeText">
+                Практичный электровелосипед
+                с мощным мотором и увеличенной
+                автономностью.
+            </p>
+
+        </div>
+
+
+        <div class="bike-layout">
+
+
+            <!--
+            ==================================================
+            ФОТО ВЕЛОСИПЕДА
+
+            Здесь используется ТОЛЬКО bike.jpg
+
+            banner.jpeg сюда НЕ используется.
+
+            Положи файл bike.jpg рядом с index.html.
+            ==================================================
+            -->
+
+            <div class="bike-image">
+
+                <img
+                    id="bikeImage"
+                    src="bike.jpg"
+                    alt="LUXE RIDE electric bike"
+                    onerror="this.style.opacity='0'"
+                >
+
+            </div>
+
+
+            <div class="bike-info">
+
+                <div class="bike-info-top">
+
+                    <small>
+                        LUXE RIDE / 01
+                    </small>
+
+                    <h3 data-lang="bikeCardTitle">
+                        Electric<br>
+                        Bike
+                    </h3>
+
+                </div>
+
+
+                <div>
+
+                    <div class="spec">
+
+                        <span data-lang="motor">
+                            Мотор
+                        </span>
+
+                        <span>
+                            500 W
+                        </span>
+
+                    </div>
+
+
+                    <div class="spec">
+
+                        <span data-lang="battery">
+                            Батарея
+                        </span>
+
+                        <span>
+                            48 V
+                        </span>
+
+                    </div>
+
+
+                    <div class="spec">
+
+                        <span data-lang="wheels">
+                            Колёса
+                        </span>
+
+                        <span>
+                            27.5"
+                        </span>
+
+                    </div>
+
+
+                    <div class="spec">
+
+                        <span data-lang="brakes">
+                            Тормоза
+                        </span>
+
+                        <span data-lang="hydraulic">
+                            Hydraulic
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="photo-tools">
+
+            <label class="photo-upload">
+
+                📷
+
+                <span data-lang="choosePhoto">
+                    Выбрать фото
+                </span>
+
+                <input
+                    id="bikeFile"
+                    type="file"
+                    accept="image/*"
+                >
+
+            </label>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PRICES -->
+
+<section
+    class="pricing reveal"
+    id="prices"
+>
+
+    <div class="container">
+
+        <div class="pricing-head">
+
+            <div class="label">
+                PRICING
+            </div>
+
+            <h2
+                class="title"
+                data-lang="priceTitle"
+            >
+                Выберите свою
+                комплектацию.
+            </h2>
+
+            <p data-lang="priceText">
+                Простая недельная аренда.
+                Без залога.
+            </p>
+
+        </div>
+
+
+        <div class="price-grid">
+
+
+            <!-- ONE BATTERY -->
+
+            <div class="price-card">
+
+                <h3 data-lang="oneBattery">
+                    1 батарея
+                </h3>
+
+                <div class="price">
+                    220 zł
+                    <small data-lang="week">
+                        / неделя
+                    </small>
+                </div>
+
+                <ul class="price-list">
+
+                    <li data-lang="p1">
+                        Электровелосипед
+                    </li>
+
+                    <li data-lang="p2">
+                        1 аккумулятор
+                    </li>
+
+                    <li data-lang="p3">
+                        Готов к работе
+                    </li>
+
+                    <li data-lang="p4">
+                        Без залога
+                    </li>
+
+                </ul>
+
+                <a
+                    class="btn btn-gold"
+                    href="https://t.me/inzigoni"
+                    target="_blank"
+                    data-lang="book"
+                >
+                    Забронировать →
+                </a>
+
+            </div>
+
+
+            <!-- TWO BATTERIES -->
+
+            <div class="price-card premium">
+
+                <div
+                    class="popular"
+                    data-lang="popular"
+                >
+                    ПОПУЛЯРНЫЙ
+                </div>
+
+                <h3 data-lang="twoBattery">
+                    2 батареи
+                </h3>
+
+                <div class="price">
+                    280 zł
+                    <small data-lang="week">
+                        / неделя
+                    </small>
+                </div>
+
+                <ul class="price-list">
+
+                    <li data-lang="p1">
+                        Электровелосипед
+                    </li>
+
+                    <li data-lang="p5">
+                        2 аккумулятора
+                    </li>
+
+                    <li data-lang="p6">
+                        Больше автономности
+                    </li>
+
+                    <li data-lang="p4">
+                        Без залога
+                    </li>
+
+                </ul>
+
+                <a
+                    class="btn btn-gold"
+                    href="https://t.me/inzigoni"
+                    target="_blank"
+                    data-lang="book"
+                >
+                    Забронировать →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAQ -->
+
+<section
+    class="faq-section reveal"
+    id="faq"
+>
+
+    <div class="container">
+
+        <div class="label">
+            FAQ
+        </div>
+
+        <h2
+            class="title"
+            style="margin-bottom:45px"
+            data-lang="faqTitle"
+        >
+            Частые вопросы.
+        </h2>
+
+        <div class="faq-wrap">
+
+
+            <div class="faq-item">
+
+                <button>
+
+                    <span data-lang="q1">
+                        Как забронировать велосипед?
+                    </span>
+
+                    <span class="faq-icon">
+                        +
+                    </span>
+
+                </button>
+
+                <div class="faq-answer" data-lang="a1">
+                    Напишите нам в Telegram
+                    @inzigoni и сообщите желаемую дату аренды.
+                </div>
+
+            </div>
+
+
+            <div class="faq-item">
+
+                <button>
+
+                    <span data-lang="q2">
+                        Нужен ли залог?
+                    </span>
+
+                    <span class="faq-icon">
+                        +
+                    </span>
+
+                </button>
+
+                <div class="faq-answer" data-lang="a2">
+                    Нет. Указанная цена аренды
+                    действует без залога.
+                </div>
+
+            </div>
+
+
+            <div class="faq-item">
+
+                <button>
+
+                    <span data-lang="q3">
+                        Где находится велосипед?
+                    </span>
+
+                    <span class="faq-icon">
+                        +
+                    </span>
+
+                </button>
+
+                <div class="faq-answer" data-lang="a3">
+                    Вроцлав.
+                    Точное место передачи
+                    согласовывается через Telegram.
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta reveal">
+
+    <div class="container">
+
+        <div class="cta-box">
+
+            <div class="cta-content">
+
+                <div class="label">
+                    LUXE RIDE
+                </div>
+
+                <h2 data-lang="ctaTitle">
+                    Готовы<br>
+                    поехать?
+                </h2>
+
+                <p data-lang="ctaText">
+                    Напишите нам в Telegram.
+                    Быстро ответим и согласуем аренду.
+                </p>
+
+                <a
+                    class="btn btn-gold"
+                    href="https://t.me/inzigoni"
+                    target="_blank"
+                >
+                    Telegram · @inzigoni →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container footer-inner">
+
+        <div class="footer-logo">
+            LUXE RIDE
+        </div>
+
+        <div>
+            © 2026 · Wrocław · Electric Bike Rental
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+/* ================= LANGUAGE ================= */
+
+const translations = {
+
+ru: {
+
+about:"О сервисе",
+bike:"Велосипед",
+prices:"Цены",
+
+heroTitle:"Двигайся<br><span>с комфортом.</span>",
+
+heroText:
+"Премиальная аренда электровелосипеда для работы, города и ежедневных поездок.",
+
+rent:"Арендовать в Telegram →",
+
+discover:"Смотреть велосипед",
+
+introTitle:
+"Свобода движения.<br>Без лишнего.",
+
+introText:
+"Электровелосипед, который подходит для работы, доставки и повседневных поездок по Вроцлаву. Выбирайте нужную комплектацию и просто садитесь за руль.",
+
+f1title:"Готов к поездке",
+
+f1text:
+"Велосипед обслужен и готов к ежедневной эксплуатации.",
+
+f2title:"Две батареи",
+
+f2text:
+"Выбирайте одну или две батареи в зависимости от ваших задач.",
+
+f3title:"Без лишнего",
+
+f3text:
+"Напишите нам в Telegram, договоритесь о времени и заберите велосипед.",
+
+bikeTitle:
+"Ваш транспорт<br>на каждый день.",
+
+bikeText:
+"Практичный электровелосипед с мощным мотором и увеличенной автономностью.",
+
+bikeCardTitle:
+"Electric<br>Bike",
+
+motor:"Мотор",
+battery:"Батарея",
+wheels:"Колёса",
+brakes:"Тормоза",
+hydraulic:"Hydraulic",
+
+choosePhoto:"Выбрать фото",
+
+priceTitle:
+"Выберите свою<br>комплектацию.",
+
+priceText:
+"Простая недельная аренда. Без залога.",
+
+oneBattery:"1 батарея",
+twoBattery:"2 батареи",
+
+week:"/ неделя",
+
+popular:"ПОПУЛЯРНЫЙ",
+
+p1:"Электровелосипед",
+p2:"1 аккумулятор",
+p3:"Готов к работе",
+p4:"Без залога",
+p5:"2 аккумулятора",
+p6:"Больше автономности",
+
+book:"Забронировать →",
+
+faqTitle:
+"Частые вопросы.",
+
+q1:"Как забронировать велосипед?",
+a1:"Напишите нам в Telegram @inzigoni и сообщите желаемую дату аренды.",
+
+q2:"Нужен ли залог?",
+a2:"Нет. Указанная цена аренды действует без залога.",
+
+q3:"Где находится велосипед?",
+a3:"Вроцлав. Точное место передачи согласовывается через Telegram.",
+
+ctaTitle:
+"Готовы<br>поехать?",
+
+ctaText:
+"Напишите нам в Telegram. Быстро ответим и согласуем аренду."
+
+},
+
+pl: {
+
+about:"O usłudze",
+bike:"Rower",
+prices:"Ceny",
+
+heroTitle:"Jedź<br><span>komfortowo.</span>",
+
+heroText:
+"Premiumowy wynajem roweru elektrycznego do pracy, miasta i codziennych przejazdów.",
+
+rent:"Wynajmij przez Telegram →",
+
+discover:"Zobacz rower",
+
+introTitle:
+"Swoboda jazdy.<br>Bez zbędnych rzeczy.",
+
+introText:
+"Rower elektryczny idealny do pracy, dostaw i codziennych przejazdów po Wrocławiu. Wybierz odpowiednią wersję i ruszaj.",
+
+f1title:"Gotowy do jazdy",
+
+f1text:
+"Rower jest sprawny i gotowy do codziennego użytkowania.",
+
+f2title:"Dwie baterie",
+
+f2text:
+"Wybierz jedną lub dwie baterie w zależności od potrzeb.",
+
+f3title:"Bez zbędnych formalności",
+
+f3text:
+"Napisz do nas na Telegramie, ustal termin i odbierz rower.",
+
+bikeTitle:
+"Twój transport<br>na co dzień.",
+
+bikeText:
+"Praktyczny rower elektryczny z mocnym silnikiem i większym zasięgiem.",
+
+bikeCardTitle:
+"Electric<br>Bike",
+
+motor:"Silnik",
+battery:"Bateria",
+wheels:"Koła",
+brakes:"Hamulce",
+hydraulic:"Hydrauliczne",
+
+choosePhoto:"Wybierz zdjęcie",
+
+priceTitle:
+"Wybierz swoją<br>wersję.",
+
+priceText:
+"Prosty wynajem na tydzień. Bez kaucji.",
+
+oneBattery:"1 bateria",
+twoBattery:"2 baterie",
+
+week:"/ tydzień",
+
+popular:"POPULARNE",
+
+p1:"Rower elektryczny",
+p2:"1 bateria",
+p3:"Gotowy do pracy",
+p4:"Bez kaucji",
+p5:"2 baterie",
+p6:"Większy zasięg",
+
+book:"Zarezerwuj →",
+
+faqTitle:
+"Najczęstsze pytania.",
+
+q1:"Jak zarezerwować rower?",
+a1:"Napisz do nas na Telegramie @inzigoni i podaj termin wynajmu.",
+
+q2:"Czy jest kaucja?",
+a2:"Nie. Podana cena wynajmu jest bez kaucji.",
+
+q3:"Gdzie znajduje się rower?",
+a3:"Wrocław. Dokładne miejsce odbioru ustalamy przez Telegram.",
+
+ctaTitle:
+"Gotowy<br>do jazdy?",
+
+ctaText:
+"Napisz do nas na Telegramie. Szybko odpowiemy i ustalimy wynajem."
+
+},
+
+en: {
+
+about:"About",
+bike:"Bike",
+prices:"Prices",
+
+heroTitle:"Move<br><span>in comfort.</span>",
+
+heroText:
+"Premium electric bike rental for work, city rides and everyday trips.",
+
+rent:"Rent via Telegram →",
+
+discover:"View the bike",
+
+introTitle:
+"Freedom to move.<br>Nothing unnecessary.",
+
+introText:
+"An electric bike made for work, deliveries and everyday trips around Wrocław. Choose your setup and ride.",
+
+f1title:"Ready to ride",
+
+f1text:
+"The bike is serviced and ready for everyday use.",
+
+f2title:"Two batteries",
+
+f2text:
+"Choose one or two batteries depending on your needs.",
+
+f3title:"No hassle",
+
+f3text:
+"Message us on Telegram, choose your time and pick up the bike.",
+
+bikeTitle:
+"Your transport<br>every day.",
+
+bikeText:
+"A practical electric bike with a powerful motor and extended range.",
+
+bikeCardTitle:
+"Electric<br>Bike",
+
+motor:"Motor",
+battery:"Battery",
+wheels:"Wheels",
+brakes:"Brakes",
+hydraulic:"Hydraulic",
+
+choosePhoto:"Choose photo",
+
+priceTitle:
+"Choose your<br>setup.",
+
+priceText:
+"Simple weekly rental. No deposit.",
+
+oneBattery:"1 battery",
+twoBattery:"2 batteries",
+
+week:"/ week",
+
+popular:"POPULAR",
+
+p1:"Electric bike",
+p2:"1 battery",
+p3:"Ready for work",
+p4:"No deposit",
+p5:"2 batteries",
+p6:"Extended range",
+
+book:"Book now →",
+
+faqTitle:
+"Frequently asked.",
+
+q1:"How do I book the bike?",
+a1:"Message us on Telegram @inzigoni and tell us your preferred rental date.",
+
+q2:"Is there a deposit?",
+a2:"No. The listed rental price is without a deposit.",
+
+q3:"Where is the bike located?",
+a3:"Wrocław. The exact pickup location is arranged through Telegram.",
+
+ctaTitle:
+"Ready<br>to ride?",
+
+ctaText:
+"Message us on Telegram. We will reply quickly and arrange the rental."
+
+}
+
+};
+
+
+/* ================= SET LANGUAGE ================= */
+
+function setLanguage(lang){
+
+    localStorage.setItem("luxeRideLanguage",lang);
+
+    document.documentElement.lang=lang;
+
+    document
+        .querySelectorAll("[data-lang]")
+        .forEach(element=>{
+
+            const key=element.dataset.lang;
+
+            if(translations[lang][key]){
+                element.innerHTML=translations[lang][key];
+            }
+
+        });
+
+    document
+        .getElementById("languageOverlay")
+        .classList.add("hidden");
+}
+
+
+/* ================= OPEN LANGUAGE ================= */
+
+function openLanguage(){
+
+    document
+        .getElementById("languageOverlay")
+        .classList.remove("hidden");
+
+}
+
+
+/* ================= INITIAL LANGUAGE ================= */
+
+const savedLanguage=
+    localStorage.getItem("luxeRideLanguage");
+
+if(savedLanguage){
+
+    setLanguage(savedLanguage);
+
+}
+
+
+/* ================= PRELOADER ================= */
+
+window.addEventListener("load",()=>{
+
+    setTimeout(()=>{
+
+        document
+            .getElementById("preloader")
+            .classList.add("hide");
+
+    },700);
+
+});
+
+
+/* ================= FAQ ================= */
+
+document
+    .querySelectorAll(".faq-item button")
+    .forEach(button=>{
+
+        button.addEventListener("click",()=>{
+
+            const item=
+                button.parentElement;
+
+            item.classList.toggle("active");
+
+        });
+
+    });
+
+
+/* ================= SCROLL ANIMATION ================= */
+
+const observer=
+    new IntersectionObserver(
+        entries=>{
+
+            entries.forEach(entry=>{
+
+                if(entry.isIntersecting){
+
+                    entry.target.classList.add("show");
+
+                }
+
+            });
+
+        },
+        {
+            threshold:.12
+        }
+    );
+
+
+document
+    .querySelectorAll(".reveal")
+    .forEach(element=>{
+
+        observer.observe(element);
+
+    });
+
+
+/* ================= BIKE PHOTO UPLOAD ================= */
+
+document
+    .getElementById("bikeFile")
+    .addEventListener("change",function(event){
+
+        const file=
+            event.target.files[0];
+
+        if(!file){
+            return;
+        }
+
+        const reader=
+            new FileReader();
+
+        reader.onload=function(e){
+
+            document
+                .getElementById("bikeImage")
+                .src=e.target.result;
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+</script>
+
+</body>
+</html>
